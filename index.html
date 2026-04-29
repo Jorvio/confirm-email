@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitFlow — E-mail Confirmado!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-2: #111119;
+      --surface: #16161f;
+      --card: #1c1c27;
+      --border: rgba(255, 255, 255, 0.08);
+
+      --accent: #c8ff5a;
+      --accent-soft: rgba(200, 255, 90, 0.12);
+      --accent-2: #5af5c8;
+      --accent-3: #ff5a8a;
+
+      --text: #f0f0f5;
+      --muted: #888894;
+      --muted-2: #5a5a66;
+
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      --font-h: 'Syne', system-ui, sans-serif;
+      --font-b: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-b);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 24px;
+    }
+
+    /* ── BACKGROUND ── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(at 20% 30%, rgba(200, 255, 90, 0.10), transparent 50%),
+        radial-gradient(at 80% 70%, rgba(90, 245, 200, 0.08), transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* partículas decorativas */
+    .bg::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 8%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 255, 90, 0.06);
+    }
+    .bg::after {
+      content: '';
+      position: absolute;
+      bottom: 20%;
+      right: 6%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(90, 245, 200, 0.06);
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── BRAND ── */
+    .brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 14px;
+      font-size: 28px;
+      box-shadow: 0 16px 40px rgba(200, 255, 90, 0.25);
+    }
+    .brand h1 {
+      font-family: var(--font-h);
+      font-size: 32px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+    .brand-tag {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    /* ── ÍCONE DE SUCESSO ── */
+    .success-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .success-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(90, 245, 200, 0.10);
+      border: 1.5px solid rgba(90, 245, 200, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseRing 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(90, 245, 200, 0.15); }
+      50%       { box-shadow: 0 0 0 12px rgba(90, 245, 200, 0); }
+    }
+
+    .success-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(90, 245, 200, 0.30);
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .success-check svg {
+      width: 22px;
+      height: 22px;
+      color: #0a0a0f;
+    }
+
+    /* ── TEXTOS ── */
+    .card-title {
+      font-family: var(--font-h);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .card-subtitle strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── DIVISOR ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 28px 0;
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .info-box-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-box-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .info-box-text strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* ── BOTÃO ── */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 22px;
+      font-family: var(--font-h);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0a0a0f;
+      box-shadow: 0 8px 24px rgba(200, 255, 90, 0.18);
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(200, 255, 90, 0.28);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* ── LINK REENVIAR ── */
+    .resend-wrap {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .resend-wrap a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .resend-wrap a:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px 24px; }
+      .card-title { font-size: 21px; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="bg"></div>
+
+  <div class="page">
+    <div class="container">
+
+```
+  <!-- BRAND -->
+  <div class="brand">
+    <div class="brand-mark">⚡</div>
+    <h1>FitFlow</h1>
+    <p class="brand-tag">Treino inteligente. Progresso real.</p>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- Ícone de sucesso animado -->
+    <div class="success-icon-wrap">
+      <div class="success-ring">
+        <div class="success-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="card-title">E-mail confirmado! 🎉</h2>
+    <p class="card-subtitle">
+      Sua conta foi verificada com sucesso.<br>
+      Agora você pode fazer login e começar a <strong>transformar seu treino</strong>.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- Info box -->
+    <div class="info-box">
+      <span class="info-box-icon">💡</span>
+      <div class="info-box-text">
+        <strong>Próximo passo</strong>
+        Faça login com o seu e-mail e senha. Em seguida, a IA vai montar seu plano de treino personalizado — leva menos de 2 minutos!
+      </div>
+    </div>
+
+    <!-- Link voltar ao login -->
+    <a href="https://fitflow.juana-virges24.workers.dev/" class="btn-primary">
+      ← Voltar à página de login
+    </a>
+
+  </div>
+</div>
+```
+
+  </div>
+
+</body>
+</html>
